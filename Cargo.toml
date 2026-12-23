@@ -1,0 +1,22 @@
+[package]
+name = "ytmusic-micro"
+version = "0.1.0"
+edition = "2021"
+description = "Micro-navegador en Rust dedicado exclusivamente a YouTube Music con bajo consumo de RAM y CPU."
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+tray-icon = "0.28"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
